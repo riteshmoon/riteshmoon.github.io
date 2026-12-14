@@ -1,38 +1,24 @@
-// Mobile sidebar toggle for the multi-page academic site
+// Mobile navigation toggle
 (function () {
 	var toggle = document.querySelector('.nav-toggle');
-	var sidebar = document.querySelector('.sidebar');
-	var overlay = document.querySelector('.nav-overlay');
+	var nav = document.getElementById('site-nav');
+	if (!toggle || !nav) return;
 
-	if (!toggle || !sidebar) return;
-
-	function closeNav() {
-		sidebar.classList.remove('open');
-		if (overlay) overlay.classList.remove('open');
-		toggle.setAttribute('aria-expanded', 'false');
-	}
-
-	function openNav() {
-		sidebar.classList.add('open');
-		if (overlay) overlay.classList.add('open');
-		toggle.setAttribute('aria-expanded', 'true');
+	function setOpen(open) {
+		nav.classList.toggle('open', open);
+		toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+		toggle.textContent = open ? 'Close' : 'Menu';
 	}
 
 	toggle.addEventListener('click', function () {
-		if (sidebar.classList.contains('open')) {
-			closeNav();
-		} else {
-			openNav();
-		}
+		setOpen(!nav.classList.contains('open'));
 	});
 
-	if (overlay) {
-		overlay.addEventListener('click', closeNav);
-	}
+	nav.querySelectorAll('a').forEach(function (link) {
+		link.addEventListener('click', function () { setOpen(false); });
+	});
 
-	// Close the mobile nav after a link is tapped
-	var links = sidebar.querySelectorAll('a');
-	links.forEach(function (link) {
-		link.addEventListener('click', closeNav);
+	document.addEventListener('keydown', function (e) {
+		if (e.key === 'Escape') setOpen(false);
 	});
 })();
