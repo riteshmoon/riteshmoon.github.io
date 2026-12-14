@@ -23,7 +23,7 @@ Redesigned in December 2026 as a research-led academic profile (top navigation, 
 | Page | Nav label | Purpose |
 |---|---|---|
 | `index.html` | Home | Hero (statement, portrait, links), Fig. 1 research schematic (catchment → reservoir → downstream river, with numbered theme markers), three research themes, approach, news, selected outputs |
-| `research.html` | Research | Three themes with anchors `#streamflow` (01), `#reservoirs` (02), `#river-temperature` (03); facts (methods/data/partners), figures; interests; toolkit table |
+| `research.html` | Research | Headline + intro; themes with anchors `#streamflow` (01), `#reservoirs` (02), `#river-temperature` (03), each with motivation, approach, a Focus/Interests row and a captioned CONCEPTUAL figure; Methods and expertise (`.capabilities`); Research outputs (public only); Collaboration band (custom `cta()` text). River temperature content is deliberately broad: do not add unpublished findings, methods, datasets or manuscript details |
 | `publications.html` | Publications | Outputs grouped by year with type badges |
 | `education.html` | Background | Education, experience, awards, training (two-column CV rows) |
 | `teaching.html` | Teaching | Teaching support |
