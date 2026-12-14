@@ -368,3 +368,35 @@ h3.pub-title { font-size: 1.14rem; margin: 0 0 .35rem; }
 .pub-status { color: var(--muted); font-size: .97rem; margin-top: .15rem; }
 .pub .pub-links { margin-top: .5rem; display: flex; flex-wrap: wrap; gap: 1.1rem; }
 .pub .pub-links a { font-family: var(--mono); font-size: .8rem; letter-spacing: .04em; text-transform: none; }
+
+/* Home: contact section */
+.contact-home { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr); gap: 64px; align-items: start; }
+.contact-home p:not(.eyebrow) { color: var(--text); font-size: 1.1rem; max-width: 30em; margin: 0; }
+.contact-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 28px; }
+.contact-list li { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 1.02rem; min-width: 0; }
+.contact-list li.wide { grid-column: 1 / -1; }
+.contact-list i { width: 18px; text-align: center; color: var(--river); flex: none; }
+.contact-list a { border-bottom: 0; color: var(--ink); overflow-wrap: anywhere; }
+.contact-list a:hover { color: var(--thermal); }
+@media (max-width: 960px) { .contact-home { grid-template-columns: 1fr; gap: 28px; } }
+@media (max-width: 560px) { .contact-list { grid-template-columns: 1fr; } }
+
+/* Publications: extra lines */
+.pub-contrib { color: var(--muted); font-size: .97rem; }
+.pub-desc { margin: .45rem 0 0; font-size: 1rem; color: var(--text); }
+
+/* Activities page */
+.act-page { padding-top: 24px; padding-bottom: 64px; }
+.act-page > * { max-width: 920px; }
+.act-cat { padding: 36px 0 8px; }
+.act-cat h2 { font-size: 1.45rem; margin-bottom: .4rem; padding-bottom: .6rem; border-bottom: 2px solid var(--ink); }
+.acts { list-style: none; margin: 0; padding: 0; }
+.act { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 20px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.act-when { font-family: var(--mono); font-size: .84rem; color: var(--muted); padding-top: 4px; }
+h3.act-title { font-size: 1.1rem; margin: 0 0 .2rem; }
+.act-title a { color: var(--ink); border-bottom: 1px solid rgba(29, 78, 107, 0.25); }
+.act-title a:hover { color: var(--thermal); }
+.act-where { margin: 0; color: var(--muted); font-size: 1rem; }
+.act-role { margin: .15rem 0 0; font-family: var(--mono); font-size: .8rem; letter-spacing: .04em; color: var(--river); }
+.act-desc { margin: .45rem 0 0; font-size: 1.02rem; }
+@media (max-width: 640px) { .act { grid-template-columns: 1fr; gap: 4px; } }

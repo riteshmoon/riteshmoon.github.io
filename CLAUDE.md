@@ -18,18 +18,18 @@ No build step. All CSS/JS is hand-written and used as-is.
 
 ## Site structure (multi-page, research-profile design)
 
-Redesigned in December 2026 as a research-led academic profile (top navigation, hero with research statement, schematic data figures), replacing the August 2026 navy sidebar layout. The site's identity is **streamflow · reservoirs · river temperature**. Each page is a standalone HTML file sharing the same header, CTA band and footer markup.
+Redesigned in December 2026 as a research-led academic profile (top navigation, hero with research statement, schematic data figures), replacing the August 2026 navy sidebar layout. The site's identity is **streamflow · reservoirs · river temperature**. Each page is a standalone HTML file sharing the same header, CTA band (not on the homepage) and footer markup. Navigation: Home | Research | Publications | Teaching | Activities | CV.
 
 | Page | Nav label | Purpose |
 |---|---|---|
-| `index.html` | Home | Hero (statement, portrait, links), Fig. 1 research schematic (catchment → reservoir → downstream river, with numbered theme markers), three research themes, approach, news, selected outputs |
-| `research.html` | Research | Headline + intro; themes with anchors `#streamflow` (01), `#reservoirs` (02), `#river-temperature` (03), each with motivation, approach, a Focus/Interests row and a captioned CONCEPTUAL figure; Methods and expertise (`.capabilities`); Research outputs (public only); Collaboration band (custom `cta()` text). River temperature content is deliberately broad: do not add unpublished findings, methods, datasets or manuscript details |
-| `publications.html` | Publications | Outputs grouped by year with type badges |
-| `education.html` | Background | Education, experience, awards, training (two-column CV rows) |
-| `teaching.html` | Teaching | Teaching support |
-| `contact.html` | Contact | Contact cards (no CTA band on this page) |
+| `index.html` | Home | Hero (name, position and affiliation once; no photo caption), Fig. 1 schematic, three themes, approach, "Recent news & highlights" (about six items, newest first, links to Activities) beside Selected work, and the `#contact` section (university email, CV, Scholar, ORCID, GitHub, LinkedIn, UoB profile). No CTA band on this page |
+| `research.html` | Research | Headline + intro; themes with anchors `#streamflow` (01), `#reservoirs` (02), `#river-temperature` (03), each with motivation, approach, a Focus/Interests row and a captioned CONCEPTUAL figure; Methods and expertise (`.capabilities`, with a contextual BEAR link); Research outputs (public only); Collaboration band. River temperature content is deliberately broad: do not add unpublished findings, methods, datasets or manuscript details |
+| `publications.html` | Publications | By category: Journal manuscripts, Conference presentations (add a Technical reports category only for publicly available reports) (anchors `#pres-bhs2026`, `#pres-juliacon2026`, `#pres-egu2025`). Each entry: title, authors (own name bold), venue, status/year, public links. No target journals for manuscripts under review |
+| `teaching.html` | Teaching | Teaching support entries |
+| `activities.html` | Activities | Conferences & presentations, summer schools & training, workshops, outreach & features, awards & grants; reverse chronological; each entry states the role (Presenter, Collaborative contributor, Participant, Research project contributor, Recipient) |
+| `contact.html`, `education.html` | (not in nav) | Redirect stubs kept so old links work: contact → `index.html#contact`, education (old Background page) → `activities.html` |
 
-There's no templating engine: the `<header class="site-header">`, `<section class="cta">` and `<footer class="site-footer">` blocks are duplicated across all six files; only `aria-current="page"` on the matching nav link differs. **When editing the header, CTA, footer, social links or CV link, update all six files.**
+There's no templating engine: the `<header class="site-header">`, `<section class="cta">` and `<footer class="site-footer">` blocks are duplicated across all page files; only `aria-current="page"` on the matching nav link differs. **When editing the header, CTA, footer, social links or CV link, update all page files.**
 
 The home-page schematic is generated as inline SVG (styled by `.schematic .sc-*` rules). The small line charts are inline SVGs (schematic, illustrative data, captioned as such). They are styled by the `svg .ln/.air/.sim/.nat/.ax/.band/.thr/.rain/.lab` rules in `style.css`. If real figures from papers become available, replace a schematic with an `<img>` inside the same `<figure class="figure-card">`.
 
